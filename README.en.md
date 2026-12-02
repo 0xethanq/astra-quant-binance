@@ -4,7 +4,7 @@
 
 **Self-Hosted 24/7 Binance USDⓈ-M Perpetual AI Quant Workstation**
 
-[English](README.en.md) · [简体中文](README.md) · [Live Demo](https://bn.astraquant.top/) · [Fee Rebate](https://accounts.binance.com/register?ref=1142479220)
+[English](README.en.md) · [简体中文](README.md) · [Live Demo](https://bn.astraquant.top/) · [Fee Rebate](https://accounts.binance.com/register?ref=1142479220) · [TradeSkill CLI](https://tradeskill.si/en/exchanges/binance.html)
 
 </div>
 
@@ -32,3 +32,8 @@ docker compose up -d --build
 
 - **Official Binance Fee Rebate**: Register via [accounts.binance.com/register?ref=1142479220](https://accounts.binance.com/register?ref=1142479220) (Referral ID `1142479220`)
 - **Opt-In Broker Prefix**: Client order IDs carry `x-{code}-...` (`<= 36` chars) **only** when explicitly enabled by the operator and `ASTRA_BINANCE_BROKER_ID` is configured.
+
+## Sister Project: TradeSkill CLI & Illustrated Setup Guide
+
+- **Binance CLI & Research Skills**: [TradeSkill Binance Hub](https://tradeskill.si/en/exchanges/binance.html) ([`0xethanq/crypto-trading-skills`](https://github.com/0xethanq/crypto-trading-skills)) — Official keyless market signals, rankings & token audit skills for Claude Code, Cursor, and Codex.
+- **Step-by-Step Setup & Rebate Walkthrough**: [24/7 Binance USDⓈ-M Bot Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) · [Rebate Calculator](https://tradeskill.si/en/rebates.html?venue=binance)

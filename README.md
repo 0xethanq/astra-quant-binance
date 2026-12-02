@@ -4,7 +4,7 @@
 
 **自托管 7×24 币安 USDⓈ-M 永续合约 AI 量化决策与控制终端**
 
-**简体中文** · [English](README.en.md) · [在线演示](https://bn.astraquant.top/) · [币安官方返佣注册](https://www.bsmkweb.net/register?ref=1142479220)
+**简体中文** · [English](README.en.md) · [在线演示](https://bn.astraquant.top/) · [币安官方返佣注册](https://www.bsmkweb.net/register?ref=1142479220) · [TradeSkill 技能库](https://tradeskill.si/exchanges/binance.html)
 
 </div>
 
@@ -32,3 +32,8 @@ docker compose up -d --build
 
 - **币安新户手续费返佣**：[www.bsmkweb.net/register?ref=1142479220](https://www.bsmkweb.net/register?ref=1142479220) · [国际站备用](https://accounts.binance.com/register?ref=1142479220)（推荐码 `1142479220`）
 - **自愿经纪商编码**：仅当管理员显式开启渠道归因且配置 `ASTRA_BINANCE_BROKER_ID` 时，下单 `clientOrderId` 才生成 `x-{code}-...` 归因前缀。
+
+## 姊妹开源技能库：TradeSkill（AI IDE 技能 & 图解教程）
+
+- **币安免密投研与 CLI 技能**：[TradeSkill Binance 专区](https://tradeskill.si/exchanges/binance.html)（[`0xethanq/crypto-trading-skills`](https://github.com/0xethanq/crypto-trading-skills)），支持在 Claude Code / Cursor / Codex 一键调用行情信号与代币安全审计。
+- **专版部署与 20% 返佣指南**：[Binance 专版 7×24 量化指南](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) · [费率返佣计算器](https://tradeskill.si/rebates.html?venue=binance)
