@@ -1,0 +1,34 @@
+<div align="center">
+
+# AstraQuant · 币安专版
+
+**自托管 7×24 币安 USDⓈ-M 永续合约 AI 量化决策与控制终端**
+
+**简体中文** · [English](README.en.md) · [在线演示](https://bn.astraquant.top/) · [币安官方返佣注册](https://www.bsmkweb.net/register?ref=1142479220)
+
+</div>
+
+---
+
+## 核心特性
+
+**AstraQuant 币安专版** 为 **Binance USDⓈ-M 永续合约**（`BTCUSDT`、`ETHUSDT`、`SOLUSDT` 等）独立打造，单所单一状态机零交叉污染：
+
+- **币安原生签名与 `/futures/data/*` 合约分析链路**：HMAC-SHA256 请求直签与基础币数量模型（`ctVal = 1.0`），原生区分模拟盘（`demo-fapi.binance.com`）、旧测试网（`testnet.binancefuture.com`）与实盘（`fapi.binance.com`），并接入持仓量序列、大户多空比与主动吃单量化因子。
+- **Algo Order Service 条件触发保护（Synthetic OCO）**：基于 `/fapi/v1/algoOrder` 与 `/fapi/v1/openAlgoOrders` 管理 `STOP_MARKET` / `TAKE_PROFIT_MARKET` 止盈止损保护腿，完全适配币安 `-4120` 条件单迁移规范，支持平仓自动清孤儿算法挂单。
+- **双钥极简接入与合规严格模式**：币安仅需 `API Key + Secret Key`（无需 Passphrase）；支持 `ASTRA_STRICT_PROMO_MODE=1` 一键隐藏全部推广链接便于纯净截图演示。
+
+## 快速启动
+
+```bash
+git clone https://github.com/0xethanq/astra-quant-binance.git
+cd astra-quant-binance
+cp backend/env.example backend/.env
+# 编辑 backend/.env 填入币安模拟盘/实盘 API Key & Secret 与大模型配置
+docker compose up -d --build
+```
+
+## 币安官方邀请与自愿经纪商归因说明
+
+- **币安新户手续费返佣**：[www.bsmkweb.net/register?ref=1142479220](https://www.bsmkweb.net/register?ref=1142479220) · [国际站备用](https://accounts.binance.com/register?ref=1142479220)（推荐码 `1142479220`）
+- **自愿经纪商编码**：仅当管理员显式开启渠道归因且配置 `ASTRA_BINANCE_BROKER_ID` 时，下单 `clientOrderId` 才生成 `x-{code}-...` 归因前缀。
