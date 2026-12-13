@@ -2,9 +2,14 @@
 
 # AstraQuant · Binance Edition
 
-**Self-Hosted 24/7 Binance USDⓈ-M Perpetual AI Quant Workstation**
+**Self-hosted 24/7 Binance USDⓈ-M perpetuals AI quant terminal (`v1.0.2 GA`)**
 
-[English](README.en.md) · [简体中文](README.md) · [Live Demo](https://bn.astraquant.top/) · [Fee Rebate](https://accounts.binance.com/register?ref=1142479220) · [TradeSkill CLI](https://tradeskill.si/en/exchanges/binance.html)
+[![Version](https://img.shields.io/badge/Version-v1.0.2_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
+[![Exchange](https://img.shields.io/badge/Exchange-Binance_USDⓈ--M-F0B90B?style=flat-square)](https://accounts.binance.com/register?ref=1142479220)
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+
+**English** · [简体中文](README.md) · [Live Terminal](https://bn.astraquant.top/) · [3-Site Portal](https://astraquant.top/en/) · [20% Fee Rebate](https://accounts.binance.com/register?ref=1142479220) · [TradeSkill CLI](https://tradeskill.si/en/exchanges/binance.html)
 
 </div>
 
@@ -12,35 +17,43 @@
 
 ## Overview
 
-**AstraQuant Binance Edition** is the dedicated single-venue distribution built specifically for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...):
+**AstraQuant Binance Edition** is a single-venue, self-hosted trading and operations terminal engineered natively for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...).
 
-- **Native Binance Futures REST & `/futures/data/*` Analytics**: HMAC-SHA256 request signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus `/futures/data/*` open-interest, top-trader ratio, and taker-flow factors.
-- **2025+ Algo Order Service Conditional Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), keeping protective orders compliant after Binance's `-4120` conditional-order migration.
-- **Zero Cross-Venue Leakage**: Clean standalone codebase with 2-key setup (`API Key + Secret Key`, no passphrase) and optional `ASTRA_STRICT_PROMO_MODE=1` clean mode.
+- **Native Binance Futures REST & `/futures/data/*` Analytics**: HMAC-SHA256 signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus open-interest, top-trader ratio, and taker-flow factors.
+- **V3 Multi-Playbook & 62 Fail-Closed Risk Guardrails**: Defaults to quant-first V3 multi-playbook routing (Zero-Token Idle + AI risk veto) and deterministic `quant_pure`, backed by a 6-tab Strategy Config (Workbench, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), conversational AI Assistant with Diff rollback, and 62 shared demo/live physical risk checks.
+- **Algo Order Service Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), fully aligned with Binance's `-4120` conditional-order migration.
+- **2-Key Single-Venue Isolation**: Uses `API Key + Secret Key` only (no passphrase) with optional `ASTRA_STRICT_PROMO_MODE=1` clean mode.
+
+---
 
 ## Quick Start
 
-Use the `tag` and `commit` from the [stable manifest](https://astraquant.top/updates/v1/binance/stable.json).
+Fetch the pinned `tag` and `commit` from the [Binance stable manifest](https://astraquant.top/updates/v1/binance/stable.json):
 
 ```bash
-TAG=vX.Y.Z
+TAG=v1.0.2
 COMMIT=full_commit_from_manifest
 git clone --branch "$TAG" --single-branch https://github.com/0xethanq/astra-quant-binance.git &&
   cd astra-quant-binance && test "$(git rev-parse HEAD)" = "$COMMIT" || exit 1
+
 cp backend/env.example backend/.env
-# Set a unique ASTRA_ADMIN_TOKEN before startup.
-# Configure Binance Futures API Key/Secret (2-key auth, no passphrase needed) + LLM key in backend/.env
+chmod 600 backend/.env
+# Set a unique ASTRA_ADMIN_TOKEN, LLM key, and Binance Futures API Key + Secret in backend/.env
 ASTRA_BUILD_REVISION="$(git rev-parse HEAD)" docker compose up -d --build
 ```
 
-Prepare later upgrades on the host. [Stable release guide](backend/docs/STABLE_RELEASES.md)
+For host-side pinned upgrades, see [Stable release guide](backend/docs/STABLE_RELEASES.md).
 
-## Official Binance Invitation & Compliance Attribution
+---
 
-- **Official Binance Fee Rebate**: Register via [accounts.binance.com/register?ref=1142479220](https://accounts.binance.com/register?ref=1142479220) (Referral ID `1142479220`)
+## Binance Invitation & Opt-In Attribution
+
+- **Official 20% Fee Rebate**: Register an isolated bot account via [accounts.binance.com/register?ref=1142479220](https://accounts.binance.com/register?ref=1142479220) (Referral ID `1142479220`). Existing accounts work unchanged.
 - **Opt-In Broker Prefix**: Client order IDs carry `x-{code}-...` (`<= 36` chars) **only** when explicitly enabled by the operator and `ASTRA_BINANCE_BROKER_ID` is configured.
 
-## Sister Project: TradeSkill CLI & Illustrated Setup Guide
+---
+
+## Sister Project: TradeSkill
 
 - **Binance CLI & Research Skills**: [TradeSkill Binance Hub](https://tradeskill.si/en/exchanges/binance.html) ([`0xethanq/crypto-trading-skills`](https://github.com/0xethanq/crypto-trading-skills)) — Official keyless market signals, rankings & token audit skills for Claude Code, Cursor, and Codex.
-- **Step-by-Step Setup & Rebate Walkthrough**: [24/7 Binance USDⓈ-M Bot Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) · [Rebate Calculator](https://tradeskill.si/en/rebates.html?venue=binance)
+- **Deployment & Rebate Guide**: [Binance Edition Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) · [Fee Rebate Calculator](https://tradeskill.si/en/rebates.html?venue=binance)
