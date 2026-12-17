@@ -20,7 +20,7 @@
 **AstraQuant Binance Edition** is a single-venue, self-hosted trading and operations terminal engineered natively for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...).
 
 - **Native Binance Futures REST & `/futures/data/*` Analytics**: HMAC-SHA256 signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus open-interest, top-trader ratio, and taker-flow factors.
-- **V3 Multi-Playbook & 62 Fail-Closed Risk Guardrails**: Defaults to quant-first V3 multi-playbook routing (Zero-Token Idle + AI risk veto) and deterministic `quant_pure`, backed by a 6-tab Strategy Config (Workbench, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), conversational AI Assistant with Diff rollback, and 62 shared demo/live physical risk checks.
+- **V3 Multi-Playbook & 62 Fail-Closed Risk Guardrails**: Defaults to quant-first V3 multi-playbook routing (Zero-Token Idle + AI risk veto) and deterministic `quant_pure`, backed by a 6-tab Strategy Config (Workbench, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), conversational AI Assistant with Diff rollback, and 62 physical risk checks.
 - **Algo Order Service Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), fully aligned with Binance's `-4120` conditional-order migration.
 - **2-Key Single-Venue Isolation**: Uses `API Key + Secret Key` only (no passphrase) with optional `ASTRA_STRICT_PROMO_MODE=1` clean mode.
 
