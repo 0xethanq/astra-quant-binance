@@ -49,7 +49,7 @@ class StandaloneEditionIsolationTests(unittest.TestCase):
             self.assertEqual(payload["site_url"], 'https://bn.astraquant.top')
             self.assertEqual(payload["repo_url"], 'https://github.com/0xethanq/astra-quant-binance')
             self.assertEqual(payload["sibling_editions"], [])
-            self.assertEqual(payload["rebates_url"], f"https://tradeskill.si/rebates.html?venue=binance")
+            self.assertEqual(payload["rebates_url"], "https://tradeskill.si/rebates.html?venue=binance")
 
             with mock.patch.dict(os.environ, {"ASTRA_SHOWCASE_SIBLINGS": "1"}):
                 showcase_payload = sys_router.system_edition()
