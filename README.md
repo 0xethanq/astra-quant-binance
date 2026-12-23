@@ -2,9 +2,9 @@
 
 # AstraQuant · 币安专版
 
-**面向 Binance USDⓈ-M 永续合约的自托管 AI 量化决策与执行终端（`v1.0.4 GA`）**
+**面向 Binance USDⓈ-M 永续合约的自托管 AI 量化决策与执行终端（`v1.0.5 GA`）**
 
-[![Version](https://img.shields.io/badge/Version-v1.0.4_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
+[![Version](https://img.shields.io/badge/Version-v1.0.5_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
 [![Exchange](https://img.shields.io/badge/Exchange-Binance_USDⓈ--M-F0B90B?style=flat-square)](https://www.bsmkweb.net/register?ref=1142479220)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
@@ -31,7 +31,7 @@
 从 [Binance 稳定版清单](https://astraquant.top/updates/v1/binance/stable.json) 获取锁定 `tag` 与 `commit`：
 
 ```bash
-TAG=v1.0.4
+TAG=v1.0.5
 COMMIT=清单中的完整提交SHA
 git clone --branch "$TAG" --single-branch https://github.com/0xethanq/astra-quant-binance.git &&
   cd astra-quant-binance && test "$(git rev-parse HEAD)" = "$COMMIT" || exit 1
