@@ -2,9 +2,9 @@
 
 # AstraQuant · Binance Edition
 
-**Self-hosted 24/7 Binance USDⓈ-M perpetuals AI quant terminal (`v1.0.5 GA`)**
+**Self-hosted 24/7 Binance USDⓈ-M perpetuals AI quant terminal (`v1.0.6 GA`)**
 
-[![Version](https://img.shields.io/badge/Version-v1.0.5_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
+[![Version](https://img.shields.io/badge/Version-v1.0.6_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
 [![Exchange](https://img.shields.io/badge/Exchange-Binance_USDⓈ--M-F0B90B?style=flat-square)](https://accounts.binance.com/register?ref=1142479220)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
@@ -31,7 +31,7 @@
 Fetch the pinned `tag` and `commit` from the [Binance stable manifest](https://astraquant.top/updates/v1/binance/stable.json):
 
 ```bash
-TAG=v1.0.5
+TAG=v1.0.6
 COMMIT=full_commit_from_manifest
 git clone --branch "$TAG" --single-branch https://github.com/0xethanq/astra-quant-binance.git &&
   cd astra-quant-binance && test "$(git rev-parse HEAD)" = "$COMMIT" || exit 1
