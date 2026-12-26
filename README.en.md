@@ -9,11 +9,15 @@
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 
-**English** · [简体中文](README.md) · [Live Terminal](https://bn.astraquant.top/) · [3-Site Portal](https://astraquant.top/en/) · [20% Fee Rebate](https://accounts.binance.com/register?ref=1142479220) · [TradeSkill CLI](https://tradeskill.si/en/exchanges/binance.html)
+[Decisions](https://bn.astraquant.top/decisions) · [Ledger](https://bn.astraquant.top/ledger) · [Docs](https://bn.astraquant.top/docs) · [简体中文](README.md)
 
 </div>
 
 ---
+
+## Follow a trade
+
+Start with a contract in the read-only decisions view, then check fills and fees in the ledger. On your own instance, open Strategy Plaza to inspect [VWAP reclaim](backend/docs/STRATEGY_STARTERS.md). AI reviews the 15m setup. A stale quote can block entry even after approval. Imported presets stay inactive.
 
 ## Overview
 
@@ -50,7 +54,7 @@ For host-side pinned upgrades, see [Stable release guide](backend/docs/STABLE_RE
 
 ## Binance Invitation & Opt-In Attribution
 
-- **Official 20% Fee Rebate**: Register an isolated bot account via [accounts.binance.com/register?ref=1142479220](https://accounts.binance.com/register?ref=1142479220) (Referral ID `1142479220`). Existing accounts work unchanged.
+- **Optional referral**: The project owner may receive a share of fees. Check current terms before registering via [accounts.binance.com/register?ref=1142479220](https://accounts.binance.com/register?ref=1142479220) (Referral ID `1142479220`). Existing accounts work unchanged.
 - **Opt-In Broker Prefix**: Client order IDs carry `x-{code}-...` (`<= 36` chars) **only** when explicitly enabled by the operator and `ASTRA_BINANCE_BROKER_ID` is configured.
 
 ---
