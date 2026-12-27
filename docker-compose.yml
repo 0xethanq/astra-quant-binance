@@ -21,6 +21,7 @@ services:
     image: ${ASTRA_IMAGE:-astraquant:binance}
     container_name: astraquant-binance-backend
     restart: unless-stopped
+    pids_limit: 256
     security_opt:
       - no-new-privileges:true
     logging:
@@ -90,6 +91,7 @@ services:
     image: ${ASTRA_IMAGE:-astraquant:binance}
     container_name: astraquant-binance-gateway
     restart: unless-stopped
+    pids_limit: 256
     security_opt:
       - no-new-privileges:true
     logging:
