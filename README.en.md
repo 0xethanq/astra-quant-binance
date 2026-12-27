@@ -2,9 +2,9 @@
 
 # AstraQuant · Binance Edition
 
-**Self-hosted 24/7 Binance USDⓈ-M perpetuals AI quant terminal (`v1.5.2`)**
+**Self-hosted 24/7 Binance USDⓈ-M perpetuals AI quant terminal (`v1.5.3`)**
 
-[![Version-v1.5.2](https://img.shields.io/badge/Version-v1.5.2_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
+[![Version-v1.5.3](https://img.shields.io/badge/Version-v1.5.3_GA-FF5E2B?style=flat-square)](https://bn.astraquant.top/)
 [![Exchange](https://img.shields.io/badge/Exchange-Binance_USDⓈ--M-F0B90B?style=flat-square)](https://accounts.binance.com/register?ref=1142479220)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
@@ -21,12 +21,12 @@ Start with a contract in the read-only decisions view, then check fills and fees
 
 ## Overview
 
-**AstraQuant Binance Edition** is a single-venue, self-hosted trading and operations terminal engineered natively for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...).
+**AstraQuant Binance Edition** is a single-venue, self-hosted trading terminal for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...).
 
-- **Native Binance Futures REST & `/futures/data/*` Analytics**: HMAC-SHA256 signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus open-interest, top-trader ratio, and taker-flow factors.
-- **V3 Multi-Playbook & 62 Fail-Closed Risk Guardrails**: Defaults to quant-first V3 multi-playbook routing (Zero-Token Idle + AI risk veto) and deterministic `quant_pure`, backed by an 8-tab Strategy Config (Workbench, Factor Library, Strategy Plaza, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), conversational AI Assistant with Diff rollback, and 62 physical risk checks.
-- **Algo Order Service Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), fully aligned with Binance's `-4120` conditional-order migration.
-- **2-Key Single-Venue Isolation**: Uses `API Key + Secret Key` only (no passphrase) with optional `ASTRA_STRICT_PROMO_MODE=1` clean mode.
+- **Binance Futures REST & `/futures/data/*` Data**: HMAC-SHA256 signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus open interest, top-trader ratio, and taker-flow factors.
+- **V3 Rule-First Routing & 62 Risk Parameters**: Defaults to rule-first V3 routing (skip LLM when idle + AI risk review) and rule-only `quant_pure`, with an 8-tab Strategy Config (Workbench, Factor Library, Strategy Plaza, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), AI Assistant with Diff rollback, and 62 fail-closed risk checks.
+- **Algo Order Service Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), aligned with Binance's `-4120` conditional-order migration.
+- **Single-Venue Credentials**: Uses `API Key + Secret Key` only (no passphrase) with optional `ASTRA_STRICT_PROMO_MODE=1`.
 
 ---
 
@@ -46,7 +46,7 @@ chmod 600 backend/.env
 ASTRA_BUILD_REVISION="$(git rev-parse HEAD)" docker compose up -d --build
 ```
 
-[1.5.2 · Features and upgrade notes](backend/docs/INSIGHTS.md)
+[1.5.3 · Features and upgrade notes](backend/docs/INSIGHTS.md)
 
 For host-side pinned upgrades, see [Stable release guide](backend/docs/STABLE_RELEASES.md).
 
