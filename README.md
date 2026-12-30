@@ -17,16 +17,18 @@
 
 ---
 
-## 从信号到成交
+## 用 Agent 排查未成交计划
 
-在只读看板选一条 AI 决策，到交易台账核对成交和费用。自托管后，可在策略广场查看[顺势回踩](backend/docs/STRATEGY_STARTERS.md)的因子和提示词。即使 AI 放行，信号过期也会拦截开仓。导入预设不会自动启用。
+先在只读看板对照决策与台账。自托管后，在[后台 Agent](backend/docs/AGENT_GUIDE.md)的「分析」模式询问原始动作、拒绝原因与订单状态。助手不能直接开平仓。
+
+在[策略中心](backend/docs/STRATEGY_STARTERS.md)导入默认停用的套件，复制候选版本，再对照回放成本和成交。发布前检查影子结果和旧仓交接，发布后核对下一周期实际加载的版本。
 
 ## 主要特性
 
 **AstraQuant 币安专版** 面向 **Binance USDⓈ-M 永续合约**（`BTCUSDT`、`ETHUSDT`、`SOLUSDT` 等）独立打包：
 
 - **币安签名与 `/futures/data/*` 数据链路**：HMAC-SHA256 请求直签与基础币数量模型（`ctVal = 1.0`），区分模拟盘（`demo-fapi.binance.com`）、旧测试网（`testnet.binancefuture.com`）与实盘（`fapi.binance.com`），接入持仓量、大户多空比与主动吃单因子。
-- **V3 规则优先与 62 项风控参数**：默认启用 V3 规则优先（无候选不调模型 + AI 风险复核）与纯规则 `quant_pure`，配套 8 标签策略中心（策略工作台/回测/影子沙箱、因子库、策略广场、风控与委托、模型委员会、提示词、复盘记忆、时段任务）与 AI 助手 Diff 审批回滚。
+- **组合决策**由单模型或可选委员会生成开平仓计划。执行层在发单前核对价格关系、账户限制和实时报价。
 - **Algo Order Service 条件触发保护（Synthetic OCO）**：基于 `/fapi/v1/algoOrder` 与 `/fapi/v1/openAlgoOrders` 管理 `STOP_MARKET` / `TAKE_PROFIT_MARKET` 止盈止损双腿，适配币安 `-4120` 条件单规范，平仓自动清理残留算法挂单。
 - **双密钥接入**：仅需 `API Key + Secret Key`（无需 Passphrase）；支持 `ASTRA_STRICT_PROMO_MODE=1` 隐藏推广区块。
 

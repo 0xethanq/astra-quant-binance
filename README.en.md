@@ -17,16 +17,18 @@
 
 ---
 
-## Follow a trade
+## Investigate a missing fill
 
-Start with a contract in the read-only decisions view, then check fills and fees in the ledger. On your own instance, open Strategy Plaza to inspect [VWAP reclaim](backend/docs/STRATEGY_STARTERS.md). AI reviews the 15m setup. A stale quote can block entry even after approval. Imported presets stay inactive.
+Open the read-only Decisions and Ledger pages to compare plans with fills and fees. On your own instance, ask the [admin Agent](backend/docs/AGENT_GUIDE.md#english-guide) in Analyze mode to show the original action, rejection code and order status. Chat cannot place trades directly.
+
+In the [Strategy Center](backend/docs/STRATEGY_STARTERS.md#english-guide), import an inactive suite, clone a candidate and compare replay costs and fills. Check shadow results and position handoff before publishing. Verify the version loaded on the next cycle.
 
 ## Overview
 
 **AstraQuant Binance Edition** is a single-venue, self-hosted trading terminal for **Binance USDⓈ-M Perpetual Futures** (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, ...).
 
 - **Binance Futures REST & `/futures/data/*` Data**: HMAC-SHA256 signing with base-asset decimal sizing (`ctVal = 1.0`), Demo (`demo-fapi.binance.com`), Legacy Testnet (`testnet.binancefuture.com`), and Live (`fapi.binance.com`), plus open interest, top-trader ratio, and taker-flow factors.
-- **V3 Rule-First Routing & 62 Risk Parameters**: Defaults to rule-first V3 routing (skip LLM when idle + AI risk review) and rule-only `quant_pure`, with an 8-tab Strategy Config (Workbench, Factor Library, Strategy Plaza, Risk & Orders, Model Council, Prompts, Memory & Review, Windows & Jobs), AI Assistant with Diff rollback, and 62 fail-closed risk checks.
+- **Portfolio decisions** — A model or optional council proposes entries and exits. Execution checks price ordering, account limits and quotes before submission.
 - **Algo Order Service Protection**: Synthetic OCO SL/TP lifecycle routed over `/fapi/v1/algoOrder` & `/fapi/v1/openAlgoOrders` (`STOP_MARKET` / `TAKE_PROFIT_MARKET` / `closePosition`), aligned with Binance's `-4120` conditional-order migration.
 - **Single-Venue Credentials**: Uses `API Key + Secret Key` only (no passphrase) with optional `ASTRA_STRICT_PROMO_MODE=1`.
 
