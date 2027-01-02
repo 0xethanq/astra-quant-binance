@@ -890,7 +890,8 @@ def test_quote_variant_rechecks_reward_after_moving_entry():
     assert plan["decisions"][iid]["entry_price"] == 98
 
 
-def test_confirm_observation_persists_only_in_c_and_rechecks_price(portfolio_env):
+@pytest.mark.parametrize("omitted", [(), ("playbook",), ("execution_style",), ("playbook", "execution_style")])
+def test_confirm_observation_persists_only_in_c_and_rechecks_price(portfolio_env, omitted):
     from astra_backend import shadow_portfolio as sp, shadow_runner as sr
 
     acct, primary, *_ = portfolio_env
@@ -908,6 +909,9 @@ def test_confirm_observation_persists_only_in_c_and_rechecks_price(portfolio_env
                range_bars_15m=[[t + j*bar, 100, 104, 98, 102, 1] for j in range(-1, 4)],
                volume_money_flow={"cvd_5m_usd": -10})
 
+    for key in omitted:
+        del plan[key]
+
     def evaluate(at):
         def model(**kwargs):
             return {"decisions": {iid: dict(plan)}}, {"prompt_tokens": 50, "completion_tokens": 10, "cost_usd": 0.01}
@@ -915,6 +919,7 @@ def test_confirm_observation_persists_only_in_c_and_rechecks_price(portfolio_env
         return {key: sr._read_session(sr._arm_state_path(acct, ids[key])) for key in ("lock", "confirm")}
 
     first = evaluate(t)
+    assert first["confirm"]["token_usage"]["quotes"][iid]["adjusted"] == "100"
     assert first["confirm"]["pullback_watches"][iid]["anchor"] == "100"
     assert not first["confirm"]["adapter_state"]["open_orders"]
     assert first["lock"]["adapter_state"]["open_orders"] and "pullback_watches" not in first["lock"]
@@ -928,3 +933,29 @@ def test_confirm_observation_persists_only_in_c_and_rechecks_price(portfolio_env
     order, = c["adapter_state"]["open_orders"].values()
     assert order["price"] == 101 and order["strict_limit_fill"]
     assert sp.get_shadow_portfolio_config(acct)["experiment_primary"] == primary
+
+
+@pytest.mark.parametrize("bid,ask,target", [(102, None, 120), (105, 104, 120), (102, 104, 105)])
+def test_confirm_implicit_pullback_still_requires_valid_quote_and_reward(portfolio_env, bid, ask, target):
+    from astra_backend import shadow_portfolio as sp, shadow_runner as sr
+
+    acct, *_ = portfolio_env
+    view = sp.get_shadow_portfolio_view(acct)
+    vid = view["experiments"]["confirm"]
+    sp.update_shadow_portfolio(acct, enabled=True, selected_version_ids=[vid],
+                               expected_revision=view["portfolio"]["revision"])
+    iid = "ETH-USDT-SWAP"
+    pkg = dict(instId=iid, price=103, askPx=ask, bidPx=bid, tickSz="0.1")
+    decision = dict(action="BUY_LONG", entry_price=100, stop_loss_price=90,
+                    take_profit_price=target, confidence=80, summary_reason="pullback")
+
+    def model(**kwargs):
+        return {"decisions": {iid: decision}}, {"prompt_tokens": 50, "completion_tokens": 10, "cost_usd": 0.01}
+
+    sr.step_shadow_for_account(acct, all_factors=[pkg], llm_call_fn=model, as_of_ms=1_800_000_000_000,
+                               live_brain_cache={iid: {"action": "BUY_LONG"}})
+    c = sr._read_session(sr._arm_state_path(acct, vid))
+    assert c["comparison_log"][-1]["reason"] == "passive_quote_rejected"
+    assert c["token_usage"]["quotes"][iid]["adjusted"] is None
+    assert not c["pullback_watches"] and not c["adapter_state"]["open_orders"]
+    assert not c["action_counts"]

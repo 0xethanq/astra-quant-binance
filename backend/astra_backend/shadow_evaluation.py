@@ -172,6 +172,10 @@ def _evaluate_shadow_decisions(
     def _quote(plan, pkgs, *, reevaluate=False):
         if not version.get("_simulation"):
             return plan
+        if version["_simulation"] == "confirm":
+            # Resolve optional V2 classifications before selecting passive candidates.
+            # The adjusted quote still goes through full validation and sizing below.
+            plan, _ = validate_and_normalize_portfolio_plan_v2(plan, packages=pkgs, strict_v2=False)
         release = packages[0].get("_direction_bars") if packages else None
         if release and isinstance(plan, dict) and isinstance(plan.get("decisions"), dict):
             # Post-close re-evaluation shares the same completed bar. Advance it only once.
